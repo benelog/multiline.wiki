@@ -1,4 +1,4 @@
-## 1. Check Java version
+## 1. Check your Java version
 1. Make sure JRE version 1.6 or later is installed.
 2. Check settings in Eclipse 'Project->Properties->Java compiler'
 
