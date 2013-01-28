@@ -5,7 +5,8 @@
 [[images/eclipse_java_compiler_tab.png]]
 
 ## 2. Add a dependency for multiline-string
-1. Add a declaration for the repository.
+1. Add a declaration for the repository 'pom.xml'.
+
         <repositories>
         ....
             <repository>
@@ -16,7 +17,7 @@
                 </snapshots>
             </repository>
         </repositories>	
-2. Add a dependency.
+2. Add a dependency in 'pom.xml'.
 
 		<dependency>
 			<groupId>org.adrianwalker</groupId>
@@ -57,4 +58,3 @@ It will write the following message to the console.
 
     Hello!
     Multiline-string!!
-
