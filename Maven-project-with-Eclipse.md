@@ -4,7 +4,26 @@
 
 [[images/eclipse_java_compiler_tab.png]]
 
-## 2. Add dependency for multiline-string
+## 2. Add a dependency for multiline-string
+1. Add a declaration for the repository .
+
+	<repositories>
+        ....
+		<repository>
+			<id>multiline-release-repo</id>
+			<url>https://raw.github.com/benelog/multiline/master/maven-repository</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+	</repositories>	
+2. Add a dependency.
+
+		<dependency>
+			<groupId>org.adrianwalker</groupId>
+			<artifactId>multiline-string</artifactId>
+			<version>0.1.1</version>
+		</dependency>
 
 ## 4. Add the jar file to 'Factory Path'
 1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
@@ -39,5 +58,4 @@ It will write the following message to the console.
 
     Hello!
     Multiline-string!!
-
 
