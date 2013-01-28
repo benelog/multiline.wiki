@@ -50,6 +50,12 @@
 
 ### Option 2 :
 
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>apt-maven-plugin</artifactId>
+				<version>1.0-alpha-5</version>
+			</plugin>
+
 ## 5. Check options about annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
 2. Make sure that 'Enable Annotation Processing' is checked.
