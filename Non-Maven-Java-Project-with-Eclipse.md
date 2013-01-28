@@ -1,5 +1,7 @@
-## 1. Check JDK version
-Make sure that installed JDK is above 1.6 version.
+## 1. Check Java version
+1. Make sure JRE version 1.6 or later is installed.
+2. Check 'Project->Properties->Java compiler'
+
 
 ## 2. Download
 Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/master/maven-repository/org/adrianwalker/multiline-string/0.1.1/multiline-string-0.1.1.jar) and save it on your local machine.
@@ -11,4 +13,3 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 ## 5. Make sure annotation processing option
 
 ## 6. Test
-
