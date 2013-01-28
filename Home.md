@@ -1,4 +1,6 @@
 ## Settings
+[[Maven project with Eclipse]]
+[[Non Maven Java project with Eclipse]]
 
 ## Release Notes
 - [[0.1.1]] (2012-01-28)
