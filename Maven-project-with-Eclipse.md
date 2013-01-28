@@ -5,18 +5,17 @@
 [[images/eclipse_java_compiler_tab.png]]
 
 ## 2. Add a dependency for multiline-string
-1. Add a declaration for the repository .
-
-	<repositories>
+1. Add a declaration for the repository.
+        <repositories>
         ....
-		<repository>
-			<id>multiline-release-repo</id>
-			<url>https://raw.github.com/benelog/multiline/master/maven-repository</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
-	</repositories>	
+            <repository>
+                <id>multiline-release-repo</id>
+                <url>https://raw.github.com/benelog/multiline/master/maven-repository</url>
+                <snapshots>
+                    <enabled>false</enabled>
+                </snapshots>
+            </repository>
+        </repositories>	
 2. Add a dependency.
 
 		<dependency>
