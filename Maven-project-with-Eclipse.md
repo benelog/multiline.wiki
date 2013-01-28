@@ -37,11 +37,18 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## 4. Add the jar file to 'Factory Path'
+
+## 3. Install 'm2e' and 'm2e-apt' plugin. (m2e only)
+<https://github.com/jbosstools/m2e-apt
+
+## 4. Add the jar file to 'Factory Path' in Eclipse
+### Option 1 :
 1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
 2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
 
 [[images/eclipse_factorypath.png]]
+
+### Option 2 :
 
 ## 5. Check options about annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
