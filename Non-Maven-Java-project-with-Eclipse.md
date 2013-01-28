@@ -19,9 +19,13 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 
 [[images/eclipse_factorypath.png]]
 
-## 5. Check annotation processing options in Eclipse.
+## 5. Check options about annotation processing in Eclipse.
+1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
+2. Make sure that 'Enable Annotation Processing' is checked.
+[[images/eclipse_annotation_processing.png]]
 
 ## 6. Test
+Create a class for test and run it. The following example shows how to use the @Multiline annotation.
 
     import org.adrianwalker.multilinestring.Multiline;
     
@@ -37,3 +41,11 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
             System.out.println(msg);
         }
     }
+
+It will write the following message to the console.
+
+    Hello!
+    Multiline-string!!
+
+
+
