@@ -1,11 +1,23 @@
 ## 1. Check your Java version
 1. Make sure JRE version 1.6 or later is installed.
 2. Check settings in Eclipse **'Project > Properties > Java compiler'**
-
 [[images/eclipse_java_compiler_tab.png]]
+3. Check a compiler version in 'pom.xml'
 
-## 2. Add a dependency for multiline-string
-1. Add a declaration for the repository 'pom.xml'.
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>2.3.2</version>
+                <configuration>
+                    <source>1.6</source>
+                    <target>1.6</target>
+                </configuration>
+        </plugin>
+
+
+## 2. Add a dependency in Maven
+1. Add a repository in 'pom.xml'.
 
         <repositories>
         ....
