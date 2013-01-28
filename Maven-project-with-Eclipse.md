@@ -1,8 +1,6 @@
 ## 1. Check your Java version
 1. Make sure JRE version 1.6 or later is installed.
-2. Check settings in Eclipse **'Project > Properties > Java compiler'**
-[[images/eclipse_java_compiler_tab.png]]
-3. Check a compiler version in 'pom.xml'
+2. Check a compiler version in 'pom.xml'. It is recommended to specify a version with 'source' and 'target' tags.
 
         <plugins>
             <plugin>
@@ -14,6 +12,8 @@
                     <target>1.6</target>
                 </configuration>
         </plugin>
+3. Check settings in Eclipse **'Project > Properties > Java compiler'**
+[[images/eclipse_java_compiler_tab.png]]
 
 
 ## 2. Add a dependency in Maven
