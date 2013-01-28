@@ -1,1 +1,3 @@
-Welcome to the multiline wiki!
+## Release Notes
+- [[0.1.1]]
+- 0.1.0 : the source code from [Adrian Walker's blog post](http://www.adrianwalker.org/2011/12/java-multiline-string.html)
