@@ -15,7 +15,7 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 
 ## 4. Add the jar file to 'Factory Path'
 1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
-2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
+2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button. It will create '.factorypath' file on your project folder.
 
 [[images/eclipse_factorypath.png]]
 
