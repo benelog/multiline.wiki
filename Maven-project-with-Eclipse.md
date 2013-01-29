@@ -56,19 +56,19 @@
 
 ## Step 4 : Install '[m2e](http://eclipse.org/m2e/)' plugin
 1. Go to **'Help > Install New Software '** menu in Eclipse.
-2. Click 'Add' Button and fill 'Name' and 'Location' field.
+2. Click **'Add'** Button and fill **'Name'** and **'Location'** field.
     - Name : m2e (or m2 eclipse)
     - Location : <http://download.eclipse.org/technology/m2e/releases>
     [[images/eclipse_install.png]]
 
 ## Step 5 : Install '[m2e-apt](https://github.com/jbosstools/m2e-apt)' plugin.
 1. Go to **'Help > Install New Software '** menu in Eclipse.
-2. Click 'Add' Button and fill 'Name' and 'Location' field.
+2. Click **'Add'** Button and fill **'Name'** and **'Location'** field.
     - Name : m2e (or m2 eclipse)
     - Location : <http://download.eclipse.org/technology/m2e/releases>
-    [[images/eclipse_install.png]]
-
-
+3. Go to **'Project > Properties > Maven > Annotation Processing'** Menu
+4. Select **'Enable project specific settins'**
+5. Select **'Automatically configure JDT APT'**
 
 [[images/eclipse_maven_annotation_processing.png]]
 
