@@ -107,7 +107,7 @@ You have two ways to add 'Factory Path' and select one of them. Both ways will c
 ## Step 7 : Check options for annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
 2. Select **'Enable project specific settings'**
-3. Select **'Enable Annotation Processing'**.
+3. Select **'Enable annotation processing'**.
 [[images/eclipse_annotation_processing.png]]
 
 ## Step 8 : Test
