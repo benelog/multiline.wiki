@@ -41,8 +41,11 @@
 1. Go to **'Help > Install New Software '** menu in Eclipse.
 2. Click 'already installed?' link.
 [[images/eclipse_install.png]]
-3. find ''
-(org.sonatype.* -> org.eclipse.*)
+3. find 'M2e-Maven integration for Eclipse', or 'M2Eclipse' on 'Installed Software' tab.
+    - If you cannot find installed m2eclipse, go to *Step 4* in this page.
+    - If the version is 0.13 or greater, *Step 5* in this page. 
+    - If the version is 0.12 or less, *Step 6* in this page. 
+[[images/eclipse_installed_software.png]]
 
 ## Step 4 : Install 'm2e' plugin
 <https://github.com/jbosstools/m2e-apt>
