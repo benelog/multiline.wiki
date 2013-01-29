@@ -13,16 +13,17 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 
 [[images/eclipse_java_build_path.png]]
 
-## 4. Add the jar file to 'Factory Path'
+## 4. Check options about annotation processing in Eclipse.
+1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
+2. Make sure that **'Enable Annotation Processing'** is checked.
+[[images/eclipse_annotation_processing.png]]
+
+## 5. Add the jar file to 'Factory Path'
 1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
 2. add 'multiline-string-0.1.1.jar' file by **'add JARS..'** or **'add External JARs..'** button. It will create '.factorypath' file on your project folder.
 
 [[images/eclipse_factorypath.png]]
 
-## 5. Check options about annotation processing in Eclipse.
-1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
-2. Make sure that **'Enable Annotation Processing'** is checked.
-[[images/eclipse_annotation_processing.png]]
 
 ## 6. Test
 Create a class for test and run it. The following example shows how to use the @Multiline annotation.
