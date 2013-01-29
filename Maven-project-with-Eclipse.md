@@ -46,7 +46,7 @@
 2. Click 'already installed?' link.
 
     [[images/eclipse_install.png]]
-3. find 'M2e-Maven integration for Eclipse', or 'm2eclipse' on 'Installed Software' tab.
+3. find 'm2e-Maven integration for Eclipse', or 'm2eclipse' on 'Installed Software' tab.
 
     [[images/eclipse_installed_software.png]]
     - If you cannot find installed m2eclipse, go to *Step 4* in this page.
