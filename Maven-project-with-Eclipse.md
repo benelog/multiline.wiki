@@ -66,7 +66,7 @@
 2. Click **'Add'** button and fill **'Name'** and **'Location'** field.
     - Name : m2e (or m2 eclipse)
     - Location : <http://download.eclipse.org/technology/m2e/releases>
-3. Go to **'Project > Properties > Maven > Annotation Processing'** Menu
+3. Go to **'Project > Properties > Maven > Annotation Processing'** menu
 4. Select **'Enable project specific settings'**
 5. Select **'Automatically configure JDT APT'**
 
@@ -104,13 +104,10 @@ You have two ways to add 'Factory Path' and select one of them. Both ways will c
 4. Select 'multiline-string-....jar' from 'org/adrianwalker/multiline/multiline-string/...' folder.
     [[images/eclilse_variable_extentsion.png]]
 
-
-
-
-
-## Step 7 : Check options about annotation processing in Eclipse.
+## Step 7 : Check options for annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
-2. Select 'Enable Annotation Processing'.
+2. Select **'Enable project specific settings'**
+3. Select **'Enable Annotation Processing'**.
 [[images/eclipse_annotation_processing.png]]
 
 ## Step 8 : Test
