@@ -37,7 +37,7 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## Step 3 : Check your me2Eclipse version
+## Step 3 : Check a version of your 'me2e' plugin 
 (org.sonatype.* -> org.eclipse.*)
 
 ## Step 4 : Install 'm2e' plugin
