@@ -1,4 +1,4 @@
-## Settings
+## Configuration
 - [[Maven project with Eclipse]]
 - [[Non Maven Java project with Eclipse]]
 
