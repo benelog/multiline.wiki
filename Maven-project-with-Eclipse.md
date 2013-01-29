@@ -56,27 +56,27 @@
 
 ## Step 4 : Install '[m2e](http://eclipse.org/m2e/)' plugin
 1. Go to **'Help > Install New Software '** menu in Eclipse.
-2. Click **'Add'** Button and fill **'Name'** and **'Location'** field.
+2. Click **'Add'** button and fill **'Name'** and **'Location'** field.
     - Name : m2e (or m2 eclipse)
     - Location : <http://download.eclipse.org/technology/m2e/releases>
     [[images/eclipse_install.png]]
 
 ## Step 5 : Install '[m2e-apt](https://github.com/jbosstools/m2e-apt)' plugin.
 1. Go to **'Help > Install New Software '** menu in Eclipse.
-2. Click **'Add'** Button and fill **'Name'** and **'Location'** field.
+2. Click **'Add'** button and fill **'Name'** and **'Location'** field.
     - Name : m2e (or m2 eclipse)
     - Location : <http://download.eclipse.org/technology/m2e/releases>
 3. Go to **'Project > Properties > Maven > Annotation Processing'** Menu
-4. Select **'Enable project specific settins'**
+4. Select **'Enable project specific settings'**
 5. Select **'Automatically configure JDT APT'**
 
 [[images/eclipse_maven_annotation_processing.png]]
 
 ## Step 6 : Add the jar file to 'Factory Path' in Eclipse
-You can choose one of two ways of setting 'Factory Path'. Both way create '.factorypath' file on your proejct folder.
+You have two ways to add 'Factory Path' and select one of them. Both ways will create '.factorypath' file on your project folder.
 
 ### Option 1 : By using 'apt:eclipse' goal of apt-maven-plugin.
-1. 
+1. Add 'apt-maven-plugin' plugin in 'pom.xml'.
     <build>
         ....
         <plugins>
@@ -96,8 +96,16 @@ You can choose one of two ways of setting 'Factory Path'. Both way create '.fact
 3. Refresh(F5) your project in Eclipse.
 
 ### Option 2 : By using Eclipse menu.
-1. Go to the menu **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
-2. Click 'Add Variable 
+1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** menu.
+2. Click **'Add Variable'**.
+    [[images/eclilse_add_variable.png]]
+3. Select 'M2_REPO' and click **'Extend'** button.
+    [[images/eclilse_add_variable.png]]
+4. Select 'multiline-string-....jar' from 'org/adrianwalker/multiline/multiline-string/...' folder.
+    [[images/eclilse_variable_extentsion.png]]
+
+
+
 
 
 ## Step 7 : Check options about annotation processing in Eclipse.
