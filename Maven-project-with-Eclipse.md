@@ -37,11 +37,11 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## Step 3 : Check the version of your 'me2e' plugin
+## Step 3 : Check the version of your 'm2e(m2eclipse)' plugin
 1. Go to **'Help > Install New Software '** menu in Eclipse.
 2. Click 'already installed?' link.
 [[images/eclipse_install.png]]
-3. find 'M2e-Maven integration for Eclipse', or 'M2Eclipse' on 'Installed Software' tab.
+3. find 'M2e-Maven integration for Eclipse', or 'm2eclipse' on 'Installed Software' tab.
     - If you cannot find installed m2eclipse, go to *Step 4* in this page.
     - If the version is 0.13 or greater, *Step 5* in this page. 
     - If the version is 0.12 or less, *Step 6* in this page. 
