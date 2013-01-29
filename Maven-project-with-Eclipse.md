@@ -54,10 +54,22 @@
     - If the version is 0.12 or less, *Step 6* in this page. 
 
 
-## Step 4 : Install 'm2e' plugin
-<https://github.com/jbosstools/m2e-apt>
+## Step 4 : Install '[m2e](http://eclipse.org/m2e/)' plugin
+1. Go to **'Help > Install New Software '** menu in Eclipse.
+2. Click 'Add' Button and fill 'Name' and 'Location' field.
+    - Name : m2e (or m2 eclipse)
+    - Location : <http://download.eclipse.org/technology/m2e/releases>
+    [[images/eclipse_install.png]]
 
-## Step 5 : Install 'm2e-apt' plugin.
+## Step 5 : Install '[m2e-apt](https://github.com/jbosstools/m2e-apt)' plugin.
+1. Go to **'Help > Install New Software '** menu in Eclipse.
+2. Click 'Add' Button and fill 'Name' and 'Location' field.
+    - Name : m2e (or m2 eclipse)
+    - Location : <http://download.eclipse.org/technology/m2e/releases>
+    [[images/eclipse_install.png]]
+
+
+
 [[images/eclipse_maven_annotation_processing.png]]
 
 
