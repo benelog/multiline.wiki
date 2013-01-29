@@ -12,7 +12,7 @@
                     <target>1.6</target>
                 </configuration>
         </plugin>
-3. Check settings in Eclipse **'Project > Properties > Java compiler'**
+3. Check settings on **'Project > Properties > Java compiler'** in Eclipse
 [[images/eclipse_java_compiler_tab.png]]
 
 
@@ -37,7 +37,11 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## Step 3 : Check the version of your 'me2e' plugin 
+## Step 3 : Check the version of your 'me2e' plugin
+1. Go to **'Help > Install New Software '** menu in Eclipse.
+2. Click 'already installed?' link.
+[[images/eclipse_install.png]]
+3. find ''
 (org.sonatype.* -> org.eclipse.*)
 
 ## Step 4 : Install 'm2e' plugin
