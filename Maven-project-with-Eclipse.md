@@ -20,8 +20,8 @@
 [[images/eclipse_java_compiler_tab.png]]
 
 
-## Step 2 : Add a dependency in Maven
-1. Add a repository in 'pom.xml'.
+## Step 2 : Add the dependency in Maven
+1. Add the repository of multiline-string in 'pom.xml'.
 
         <repositories>
         ....
@@ -33,7 +33,7 @@
                 </snapshots>
             </repository>
         </repositories>	
-2. Add a dependency in 'pom.xml'.
+2. Add the dependency in 'pom.xml'.
 
 		<dependency>
 			<groupId>org.adrianwalker</groupId>
