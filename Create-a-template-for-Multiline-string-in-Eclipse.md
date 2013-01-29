@@ -8,12 +8,11 @@ You can use multiline-string with shorter key strokes by following template.
     - Name : ms (or what ever you want)
     - Pattern
 
-
-        ${:import('org.adrianwalker.multilinestring.Multiline')}
-        /**
-        
-        */
-        @Multiline  String ${varName}${cursor};
+            ${:import('org.adrianwalker.multilinestring.Multiline')}
+            /**
+            
+            */
+            @Multiline  String ${varName}${cursor};
 
     [[images/eclipse_new_template.png]]
 
