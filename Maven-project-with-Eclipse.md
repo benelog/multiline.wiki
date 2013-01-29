@@ -38,11 +38,12 @@
 		</dependency>
 
 ## 3. Check your me2Eclipse version
+(org.sonatype.* -> org.eclipse.*)
 
-## 3. Install 'm2e'
+## 4. Install 'm2e' plugin
 <https://github.com/jbosstools/m2e-apt>
 
-## 4. Install 'm2e-apt' plugin.
+## 5. Install 'm2e-apt' plugin.
 [[images/eclipse_maven_annotation_processing.png]]
 
 
@@ -54,12 +55,24 @@
 
 
 ### Option 2 :
+    <build>
+        ....
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+	        <artifactId>apt-maven-plugin</artifactId>
+	        <version>1.0-alpha-5</version>
+            </plugin>
+            ....
+         </plugin>
+        </plugins>
+    </buiod>
 
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>apt-maven-plugin</artifactId>
-				<version>1.0-alpha-5</version>
-			</plugin>
+and command line
+
+    mvn apt:eclipse
+
+It will generate 
 
 ## 5. Check options about annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
