@@ -77,18 +77,18 @@ You have two ways to add 'Factory Path' and select one of them. Both ways will c
 
 ### Option 1 : By using 'apt:eclipse' goal of apt-maven-plugin.
 1. Add 'apt-maven-plugin' plugin in 'pom.xml'.
-    <build>
-        ....
-        <plugins>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-	        <artifactId>apt-maven-plugin</artifactId>
-	        <version>1.0-alpha-5</version>
-            </plugin>
+
+        <build>
             ....
-         </plugin>
-        </plugins>
-    </buiod>
+            <plugins>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+	            <artifactId>apt-maven-plugin</artifactId>
+	            <version>1.0-alpha-5</version>
+                </plugin>
+                ....
+            </plugins>
+        </buiod>
 
 2. Execute 'apt:eclipse' goal on the command line.
 
@@ -105,7 +105,7 @@ You have two ways to add 'Factory Path' and select one of them. Both ways will c
     [[images/eclilse_variable_extentsion.png]]
 
 ## Step 7 : Check options for annotation processing in Eclipse.
-1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
+1. Go to **'Project > Properties > Java compiler > Annotation Processing '** menu.
 2. Select **'Enable project specific settings'**
 3. Select **'Enable annotation processing'**.
 [[images/eclipse_annotation_processing.png]]
