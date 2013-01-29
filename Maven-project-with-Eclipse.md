@@ -92,7 +92,7 @@ You have two ways to add 'Factory Path' and select one of them. Both ways will c
 
 2. Execute 'apt:eclipse' goal on the command line.
 
-    mvn apt:eclipse
+        mvn apt:eclipse
 3. Refresh(F5) your project in Eclipse.
 
 ### Option 2 : By using Eclipse menu.
