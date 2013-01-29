@@ -12,7 +12,7 @@
                     <target>1.6</target>
                 </configuration>
         </plugin>
-3. Check settings in Eclipse **'Project > Properties > Java compiler'**
+3. Check settings on **'Project > Properties > Java compiler'** in Eclipse
 [[images/eclipse_java_compiler_tab.png]]
 
 
@@ -37,8 +37,15 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## Step 3 : Check the version of your 'me2e' plugin 
-(org.sonatype.* -> org.eclipse.*)
+## Step 3 : Check the version of your 'me2e' plugin
+1. Go to **'Help > Install New Software '** menu in Eclipse.
+2. Click 'already installed?' link.
+[[images/eclipse_install.png]]
+3. find 'M2e-Maven integration for Eclipse', or 'M2Eclipse' on 'Installed Software' tab.
+    - If you cannot find installed m2eclipse, go to *Step 4* in this page.
+    - If the version is 0.13 or greater, *Step 5* in this page. 
+    - If the version is 0.12 or less, *Step 6* in this page. 
+[[images/eclipse_installed_software.png]]
 
 ## Step 4 : Install 'm2e' plugin
 <https://github.com/jbosstools/m2e-apt>
@@ -49,7 +56,7 @@
 
 ## Step 6 : Add the jar file to 'Factory Path' in Eclipse
 ### Option 1 :
-1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
+1. Go to the menu **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
 2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
 [[images/eclipse_factorypath.png]]
 
@@ -74,12 +81,12 @@ and command line
 
 It will generate 
 
-## 5. Check options about annotation processing in Eclipse.
+## Step 7 : Check options about annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
 2. Make sure that 'Enable Annotation Processing' is checked.
 [[images/eclipse_annotation_processing.png]]
 
-## Step 6 : Test
+## Step 8 : Test
 Create a class for test and run it. The following example shows how to use the @Multiline annotation.
 
     import org.adrianwalker.multilinestring.Multiline;
