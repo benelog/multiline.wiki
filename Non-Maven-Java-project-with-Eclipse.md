@@ -1,5 +1,8 @@
 ## Step 1 : Check your Java version
-1. Make sure JRE version 1.6 or later is installed.
+ Make sure JRE version 1.6 or later is installed and used in Eclipse.
+
+1. Check your java version by command line.
+        java -version
 2. Check settings in Eclipse **'Project > Properties > Java compiler'**
 
 [[images/eclipse_java_compiler_tab.png]]
@@ -47,6 +50,5 @@ It will write the following message to the console.
 
     Hello!
     Multiline-string!!
-
 
 
