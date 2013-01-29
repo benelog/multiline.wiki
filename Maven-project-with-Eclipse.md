@@ -1,6 +1,9 @@
 ## Step 1 : Check your Java version
-1. Make sure JRE version 1.6 or later is installed.
-2. Check a compiler version in 'pom.xml'. It is recommended to specify a version with 'source' and 'target' tags.
+ Make sure JRE version 1.6 or later is installed and used in Eclipse and Maven.
+
+1. Check your java version by command line.
+        java -version
+2. Check the compiler version in 'pom.xml'. It is recommended to specify the version with 'source' and 'target' tags.
 
         <plugins>
             <plugin>
@@ -40,12 +43,15 @@
 ## Step 3 : Check the version of your 'm2e(m2eclipse)' plugin
 1. Go to **'Help > Install New Software '** menu in Eclipse.
 2. Click 'already installed?' link.
-[[images/eclipse_install.png]]
+
+    [[images/eclipse_install.png]]
 3. find 'M2e-Maven integration for Eclipse', or 'm2eclipse' on 'Installed Software' tab.
+
+    [[images/eclipse_installed_software.png]]
     - If you cannot find installed m2eclipse, go to *Step 4* in this page.
     - If the version is 0.13 or greater, *Step 5* in this page. 
     - If the version is 0.12 or less, *Step 6* in this page. 
-[[images/eclipse_installed_software.png]]
+
 
 ## Step 4 : Install 'm2e' plugin
 <https://github.com/jbosstools/m2e-apt>
