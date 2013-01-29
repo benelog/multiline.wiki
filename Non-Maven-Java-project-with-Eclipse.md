@@ -20,7 +20,7 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 ## Step 4 : Check options for annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
 2. Select **'Enable project specific settings'**
-3. Select **'Enable Annotation Processing'**.
+3. Select **'Enable annotation processing'**.
 [[images/eclipse_annotation_processing.png]]
 
 ## Step 5 : Add the jar file to 'Factory Path'
