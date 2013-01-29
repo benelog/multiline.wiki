@@ -1,4 +1,4 @@
-## 1. Check your Java version
+## Step 1 : Check your Java version
 1. Make sure JRE version 1.6 or later is installed.
 2. Check a compiler version in 'pom.xml'. It is recommended to specify a version with 'source' and 'target' tags.
 
@@ -16,7 +16,7 @@
 [[images/eclipse_java_compiler_tab.png]]
 
 
-## 2. Add a dependency in Maven
+## Step 2 : Add a dependency in Maven
 1. Add a repository in 'pom.xml'.
 
         <repositories>
@@ -37,17 +37,17 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## 3. Check your me2Eclipse version
+## Step 3 : Check your me2Eclipse version
 (org.sonatype.* -> org.eclipse.*)
 
-## 4. Install 'm2e' plugin
+## Step 4 : Install 'm2e' plugin
 <https://github.com/jbosstools/m2e-apt>
 
-## 5. Install 'm2e-apt' plugin.
+## Step 5 : Install 'm2e-apt' plugin.
 [[images/eclipse_maven_annotation_processing.png]]
 
 
-## 5. Add the jar file to 'Factory Path' in Eclipse
+## Step 6 : Add the jar file to 'Factory Path' in Eclipse
 ### Option 1 :
 1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
 2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
@@ -79,7 +79,7 @@ It will generate
 2. Make sure that 'Enable Annotation Processing' is checked.
 [[images/eclipse_annotation_processing.png]]
 
-## 6. Test
+## Step 6 : Test
 Create a class for test and run it. The following example shows how to use the @Multiline annotation.
 
     import org.adrianwalker.multilinestring.Multiline;
