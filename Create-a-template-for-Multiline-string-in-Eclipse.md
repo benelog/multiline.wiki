@@ -8,6 +8,7 @@ You can use multiline-string with shorter key strokes by following template.
     - Name : ms (or what ever you want)
     - Pattern
 
+
         ${:import('org.adrianwalker.multilinestring.Multiline')}
         /**
         
