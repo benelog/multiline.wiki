@@ -49,7 +49,7 @@
 
 ## Step 6 : Add the jar file to 'Factory Path' in Eclipse
 ### Option 1 :
-1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
+1. Go to the menu **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
 2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
 [[images/eclipse_factorypath.png]]
 
@@ -74,12 +74,12 @@ and command line
 
 It will generate 
 
-## 5. Check options about annotation processing in Eclipse.
+## Step 7 : Check options about annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
 2. Make sure that 'Enable Annotation Processing' is checked.
 [[images/eclipse_annotation_processing.png]]
 
-## Step 6 : Test
+## Step 8 : Test
 Create a class for test and run it. The following example shows how to use the @Multiline annotation.
 
     import org.adrianwalker.multilinestring.Multiline;
