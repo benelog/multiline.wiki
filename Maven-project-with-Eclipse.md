@@ -1,7 +1,8 @@
 ## Step 1 : Check your Java version
  Make sure JRE version 1.6 or later is installed and used in Eclipse and Maven.
 
-1. Check your java version by command line.
+1. Check your java version on the command line.
+
         java -version
 2. Check the compiler version in 'pom.xml'. It is recommended to specify the version with 'source' and 'target' tags.
 
