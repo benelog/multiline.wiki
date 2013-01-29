@@ -1,6 +1,10 @@
 ## Step 1 : Check your Java version
-1. Make sure JRE version 1.6 or later is installed.
-2. Check a compiler version in 'pom.xml'. It is recommended to specify a version with 'source' and 'target' tags.
+ Make sure JRE version 1.6 or later is installed and used in Eclipse and Maven.
+
+1. Check your java version on the command line.
+
+        java -version
+2. Check the compiler version in 'pom.xml'. It is recommended to specify the version with 'source' and 'target' tags.
 
         <plugins>
             <plugin>
@@ -37,53 +41,79 @@
 			<version>0.1.1</version>
 		</dependency>
 
-## Step 3 : Check the version of your 'me2e' plugin
+## Step 3 : Check the version of your 'm2e(m2eclipse)' plugin
 1. Go to **'Help > Install New Software '** menu in Eclipse.
 2. Click 'already installed?' link.
-[[images/eclipse_install.png]]
-3. find 'M2e-Maven integration for Eclipse', or 'M2Eclipse' on 'Installed Software' tab.
+
+    [[images/eclipse_install.png]]
+3. find 'm2e-Maven integration for Eclipse', or 'm2eclipse' on 'Installed Software' tab.
+
+    [[images/eclipse_installed_software.png]]
     - If you cannot find installed m2eclipse, go to *Step 4* in this page.
     - If the version is 0.13 or greater, *Step 5* in this page. 
     - If the version is 0.12 or less, *Step 6* in this page. 
-[[images/eclipse_installed_software.png]]
 
-## Step 4 : Install 'm2e' plugin
-<https://github.com/jbosstools/m2e-apt>
 
-## Step 5 : Install 'm2e-apt' plugin.
+## Step 4 : Install '[m2e](http://eclipse.org/m2e/)' plugin
+1. Go to **'Help > Install New Software '** menu in Eclipse.
+2. Click **'Add'** button and fill **'Name'** and **'Location'** field.
+    - Name : m2e (or m2 eclipse)
+    - Location : <http://download.eclipse.org/technology/m2e/releases>
+    [[images/eclipse_install.png]]
+
+
+## Step 5 : Install '[m2e-apt](https://github.com/jbosstools/m2e-apt)' plugin.
+1. Go to **'Help > Install New Software '** menu in Eclipse.
+2. Click **'Add'** button and fill **'Name'** and **'Location'** field.
+    - Name : m2e (or m2 eclipse)
+    - Location : <http://download.eclipse.org/technology/m2e/releases>
+3. Go to **'Project > Properties > Maven > Annotation Processing'** menu
+4. Select **'Enable project specific settings'**
+5. Select **'Automatically configure JDT APT'**
+
 [[images/eclipse_maven_annotation_processing.png]]
 
 
 ## Step 6 : Add the jar file to 'Factory Path' in Eclipse
-### Option 1 :
-1. Go to the menu **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
-2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
-[[images/eclipse_factorypath.png]]
+You have two ways to add 'Factory Path' and select one of them. Both ways will create '.factorypath' file on your project folder.
 
+### Option 1 : By using 'apt:eclipse' goal of apt-maven-plugin.
+1. Add 'apt-maven-plugin' plugin in 'pom.xml'.
 
-### Option 2 :
-    <build>
-        ....
-        <plugins>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-	        <artifactId>apt-maven-plugin</artifactId>
-	        <version>1.0-alpha-5</version>
-            </plugin>
+        <build>
             ....
-         </plugin>
-        </plugins>
-    </buiod>
+            <plugins>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+	            <artifactId>apt-maven-plugin</artifactId>
+	            <version>1.0-alpha-5</version>
+                </plugin>
+                ....
+            </plugins>
+        </buiod>
 
-and command line
+2. Execute 'apt:eclipse' goal on the command line.
 
-    mvn apt:eclipse
+        mvn apt:eclipse
+3. Refresh(F5) your project in Eclipse.
 
-It will generate 
+### Option 2 : By using Eclipse menu.
+1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** menu.
+2. Click **'Add Variable'**.
 
-## Step 7 : Check options about annotation processing in Eclipse.
-1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
-2. Make sure that 'Enable Annotation Processing' is checked.
+    [[images/eclilse_add_variable.png]]
+3. Select 'M2_REPO' and click **'Extend'** button.
+
+    [[images/eclilse_new_variable.png]]
+4. Select 'multiline-string-....jar' from 'org/adrianwalker/multiline/multiline-string/...' folder.
+
+    [[images/eclilse_variable_extentsion.png]]
+
+
+## Step 7 : Check options for annotation processing in Eclipse.
+1. Go to **'Project > Properties > Java compiler > Annotation Processing '** menu.
+2. Select **'Enable project specific settings'**
+3. Select **'Enable annotation processing'**.
 [[images/eclipse_annotation_processing.png]]
 
 ## Step 8 : Test

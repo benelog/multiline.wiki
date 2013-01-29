@@ -1,5 +1,9 @@
 ## Step 1 : Check your Java version
-1. Make sure JRE version 1.6 or later is installed.
+ Make sure JRE version 1.6 or later is installed and used in Eclipse.
+
+1. Check your java version on the command line.
+
+        java -version
 2. Check settings in Eclipse **'Project > Properties > Java compiler'**
 
 [[images/eclipse_java_compiler_tab.png]]
@@ -13,9 +17,10 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 
 [[images/eclipse_java_build_path.png]]
 
-## Step 4 : Check options about annotation processing in Eclipse.
+## Step 4 : Check options for annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
-2. Make sure that **'Enable Annotation Processing'** is checked.
+2. Select **'Enable project specific settings'**
+3. Select **'Enable annotation processing'**.
 [[images/eclipse_annotation_processing.png]]
 
 ## Step 5 : Add the jar file to 'Factory Path'
@@ -47,6 +52,5 @@ It will write the following message to the console.
 
     Hello!
     Multiline-string!!
-
 
 
