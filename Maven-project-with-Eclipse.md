@@ -72,15 +72,11 @@
 
 [[images/eclipse_maven_annotation_processing.png]]
 
-
 ## Step 6 : Add the jar file to 'Factory Path' in Eclipse
-### Option 1 :
-1. Go to the menu **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
-2. add 'multiline-string-0.1.1.jar' file by 'add JARS..' or 'add External JARs..' button.
-[[images/eclipse_factorypath.png]]
+You can choose one of two ways of setting 'Factory Path'. Both way create '.factorypath' file on your proejct folder.
 
-
-### Option 2 :
+### Option 1 : By using 'apt:eclipse' goal of apt-maven-plugin.
+1. 
     <build>
         ....
         <plugins>
@@ -94,15 +90,19 @@
         </plugins>
     </buiod>
 
-and command line
+2. Execute 'apt:eclipse' goal on the command line.
 
     mvn apt:eclipse
+3. Refresh(F5) your project in Eclipse.
 
-It will generate 
+### Option 2 : By using Eclipse menu.
+1. Go to the menu **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
+2. Click 'Add Variable 
+
 
 ## Step 7 : Check options about annotation processing in Eclipse.
 1. Go to **'Project > Properties > Java compiler > Annotation Processing '** 
-2. Make sure that 'Enable Annotation Processing' is checked.
+2. Select 'Enable Annotation Processing'.
 [[images/eclipse_annotation_processing.png]]
 
 ## Step 8 : Test
