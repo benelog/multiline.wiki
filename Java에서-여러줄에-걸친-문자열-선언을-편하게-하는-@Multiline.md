@@ -112,11 +112,11 @@ Java를 확장한 문법을 제공하는데, Multi-line String을 중괄호 2개
 
 ### Bruce Chapman의 @LongString
 아래에 소개된 Adrian Walker의 @Multiline과 유사한 방식으로 동작한다고 추정됩니다. 
-소스 저장소가 현재는 사라졌는지  구현 코드를 찾지 못했습니다. 몇 곳에서 이를 이용한 [@LongString의 예제](https://kr.forums.oracle.com/forums/thread.jspa?messageID=4826142)들만이 보였습니다.
+소스 저장소가 현재는 사라졌는지  구현 코드를 찾지 못했습니다. 몇 곳에서 이를 이용한 [@LongString의 예제](https://kr.forums.oracle.com/forums/thread.jspa?messageID=4826142)만이 보였습니다.
 
 ### Adrian Walker의 @Multiline
 이 글에서 소개하고, 제가 기능을 추가한 라이브러리입니다. 
-Annotation Processing과 Javadoc 주석을 이용한 구현체입니다. 
+Annotation Processing과 Javadoc 주석을 이용했습니다. 
 소스가 간단하고, 런타임에 콜스택이 추가되지 않는다는 장점이 있습니다. 
 코드도 공개되어 있었기 때문에 이 라이브러리를 선택했습니다.
 
@@ -155,9 +155,12 @@ Adrian Walker의 블로그 포스트에 있었던 원래의 코드를 그대로 
 이 프로젝트를 계속 진행해도 될지 문의를 했는데, 아래와 같이 시원하게 허락을 해 주었습니다.    
 
 > Dear Sanghyuk
+>
 > Please feel free to use, modify and distribute my code in any way you like without any restrictions.
 > Thank you very much for emailing, its nice to know people want to use my code.
+>
 > Best regards
+>
 > Adrian
 
 ### 설정법
@@ -174,9 +177,10 @@ Maven을 쓴다면 파일을 직접 다운로드할 필요없이 Dependency과 R
 
 - <https://github.com/benelog/multiline/wiki/Create-a-template-for-Multiline-string-in-Eclipse>
 
+## @Multiline의 기술 요소
 
-## Annotationg Processing
-Annotation Processing 기능으로 애노테이션 정보를 읽어서 소스코드를 조작할 수 있습니다. 
+### Annotationg Processing
+Annotation Processing은 애노테이션 정보를 읽어서 소스코드를 조작할 수 있습니다. 
 @Multiline도 해당 애노테이션이 붙은 멤버변수를 찾고, 거기에 붙은 Javadoc 주석을 읽어서 변수의 선언값으로 대체해줍니다.
 
 @Multiline을 이용해서 아래처럼 선언을 하고
@@ -207,7 +211,7 @@ Annotation Processing 기능으로 애노테이션 정보를 읽어서 소스코
 staic final String으로 상수 선언을 하면, 
 이를 사용하는 코드도 직접 문자열 치환이 되기 때문에 JVM이 할 수 있는 최선의 최적화가 이루어집니다. 
 
-편집의 편의성만을 위해서 XML로 긴 문자열을 관리할때보다 런라임라이브러리의 크기와 성능면에서 유리합니다. 
+XML로 긴 문자열을 관리할때보다 런라임라이브러리의 크기와 성능면에서 유리합니다. 
 XML을 파싱해서 미리 Map같은 객체에 넣어두더라도 실제 값을 찾아가는 콜스택이 길어질 수 밖에 없습니다. 
 간단한 문자열 참조대신 Map.get()을 쓴다면  hashCode연산, Hash bucket찾기, equals메소드 호출 등이 줄줄이 이어지기 때문입니다. 
 물론 요즘 같이 고성능 장비가 쓰이는 시대에 이 정도 연산이 성능에 병목을 일으키는 경우는 없고, 
@@ -271,8 +275,8 @@ Genercis선언을 한 메소드에 null이 넘어갈때 Eclipse에서는 컴파�
 
 
 ### ECJ를 위한 Annotatino Processor 구현 
-최초 버전의 @Multiline은 Eclipse 안에서는 사용할 수 없었습니다. Eclipse에서 Buildpath만 추가해서는  
-@Multiline으로 변수를 선언해도 javadoc 주석의 값이 치환되지 않고, null값이 나옵니다.
+최초 버전의 @Multiline은 Eclipse 안에서는 사용할 수 없었습니다. Eclipse에서 Build path만 추가해서는  
+@Multiline으로 문자열을 선언해도 javadoc 주석의 값이 치환되지 않고, null값이 나옵니다.
 
 
 Eclipse에서는 'Project > Preference > Annotation Processing > Factory Path' 메뉴에서
@@ -284,9 +288,9 @@ Annotation processor역할을 하는 클래스가 포함된 jar파일을 지정�
 최초의 @Multiline 구현은 ECJ를 고려하지 않고  Javac만을 지원했기 때문입니다.
 
 
-Annotation Processing에서도 구현체와 관계없이 
+Annotation Processing에서는    
 [javax.lang.model.element.Element](http://docs.oracle.com/javase/6/docs/api/javax/lang/model/element/package-summary.html)
-처럼 인터페이스 규약이 있기는 합니다. 
+와 같은 인터페이스 규약이 있기는 합니다. 
 인터페이스에 정의된 메소드만으로 원하는 작업이 가능하다면 ECJ에서도 코드 수정없이 같은 Processor를 쓸 수 있습니다. 
 그러나, Multiline-string의 Processor 구현클래스는 Javac에서 제공하는 구체적인 클래스를 사용한 코드가 많고, 직접 멤버변수에 접근하기도 합니다. 
 변수 값을 치환한다는 작업들은 인터페이스에 정의되지 있지 않습니다.
@@ -321,7 +325,7 @@ Annotation Processing에서도 구현체와 관계없이
 향후 Java 8 이후에서는 javax.lang.model.*의 인터페이스에 기능이 더 정의되어서 ECJ와 Javac사이의 인식성이 더 높아졌으면 좋겠습니다.
 
 
-## Annotation Processor를 활용하는 다른 프로젝트
+### Annotation Processor를 활용하는 다른 프로젝트
 Lombok
 QueryDSL
 EclipseAnnotations
