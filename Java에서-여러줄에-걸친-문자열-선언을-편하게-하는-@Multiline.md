@@ -79,11 +79,13 @@ IDE에서 문법 강조를 하기 쉽도록  @SQL, @JSON, @XML, @HTML 같은 애
 위의 글에서 재밌는 부분을 하나 인용을 하면, 다음 문장이 있습니다.
 
 > 앞으로 30년 내에 multiline-string을 지원하지 않는 언어를 발명하는 사람을 비웃음을 사게 될 것이다.
-(In another thirty years people will laugh at anyone who tries to invent a language without multi-line strings.)
+>
+>(In another thirty years people will laugh at anyone who tries to invent a language without multi-line strings.)
 
 이 말은 [Higher-Order Perl](http://www.amazon.com/Higher-Order-Perl-Transforming-Programs/dp/1558607013)의 저자인 Mark Jason Dominus가 했던 아래 이야기를 패러디한 것입니다.
 
 > 지금 '회귀호출'이 없는 언어를 발명하려는 사람을 비웃듯이, 앞으로 30년 안에는 'clojure'가 없는 언어를 발명하려는 사람은 비웃음을 사게 될 것이다. 
+>
 > (In another thirty years people will laugh at anyone who tries to invent a language without closures, 
 > just as they'll laugh now at anyone who tries to invent a language without recursion. )
 
@@ -181,6 +183,8 @@ Maven을 쓴다면 파일을 직접 다운로드할 필요없이 Dependency과 R
 
 ### Annotationg Processing
 Annotation Processing은 애노테이션 정보를 읽어서 소스코드를 조작할 수 있습니다. 
+[QueryDSL](http://www.querydsl.com/), [Android Annotations](http://androidannotations.org/), 
+[Lombok](http://projectlombok.org/)등이 이를 활용하고 있습니다.
 @Multiline도 해당 애노테이션이 붙은 멤버변수를 찾고, 거기에 붙은 Javadoc 주석을 읽어서 변수의 선언값으로 대체해줍니다.
 
 @Multiline을 이용해서 아래처럼 선언을 하고
@@ -285,15 +289,22 @@ Annotation processor역할을 하는 클래스가 포함된 jar파일을 지정�
 ![Factory Path](https://raw.github.com/wiki/benelog/multiline/images/eclipse_java_build_path.png)
 
 그런데 최초의 Multiline-string 라이브러리는 여기에 추가를 하면 에러 메시지가 나왔었습니다. 
-최초의 @Multiline 구현은 ECJ를 고려하지 않고  Javac만을 지원했기 때문입니다.
+처음 코드에서  인터페이스인 ProcessingEnvironment를 구체적 클래스인 JavacProcessingEnvironment로 캐스팅하는 부분이 있었는데,
+Eclipse에서는 같은 인터페이스를 구현했지만 다른 클래스의 인스턴스가 넘어오기 때문이였습니다.
 
 
-Annotation Processing에서는    
-[javax.lang.model.element.Element](http://docs.oracle.com/javase/6/docs/api/javax/lang/model/element/package-summary.html)
-와 같은 인터페이스 규약이 있기는 합니다. 
+	public void init(final ProcessingEnvironment procEnv) {
+		super.init(procEnv);
+		JavacProcessingEnvironment javacProcessingEnv = (JavacProcessingEnvironment) procEnv;
+	... 생략
+	}
+	
+
+Annotation Processor에 관련된 [javax.annotation.processing.ProcessingEnvironment](http://docs.oracle.com/javase/6/docs/api/javax/annotation/processing/ProcessingEnvironment.html)나 [javax.lang.model.element.Element](http://docs.oracle.com/javase/6/docs/api/javax/lang/model/element/package-summary.html) 와 같은 
+인터페이스 규약이 있기는 합니다. 
 인터페이스에 정의된 메소드만으로 원하는 작업이 가능하다면 ECJ에서도 코드 수정없이 같은 Processor를 쓸 수 있습니다. 
-그러나, Multiline-string의 Processor 구현클래스는 Javac에서 제공하는 구체적인 클래스를 사용한 코드가 많고, 직접 멤버변수에 접근하기도 합니다. 
-변수 값을 치환한다는 작업들은 인터페이스에 정의되지 있지 않습니다.
+그러나, Multiline-string의 Processor 구현클래스는 Javac에서 제공하는 구체적인 클래스를 사용한 코드가 많고, 
+직접 멤버변수에 접근하기도 합니다. 변수 값을 치환한다는 작업들은 인터페이스에 정의되지 있지 않기 때문입니다.
 
 어쩔 수 없이 ECJ용 Annotation processor를 별도로 만들고, 
 메소드 파라미터로 넘어오는 클래스의 패키지명을 검사해서 Javac인지 ECJ인지를 판단해서 각각에 맞는 클래스로 분기해주는 방식을 선택했습니다. 
@@ -325,20 +336,27 @@ Annotation Processing에서는
 향후 Java 8 이후에서는 javax.lang.model.*의 인터페이스에 기능이 더 정의되어서 ECJ와 Javac사이의 인식성이 더 높아졌으면 좋겠습니다.
 
 
-### Annotation Processor를 활용하는 다른 프로젝트
-Lombok
-QueryDSL
-EclipseAnnotations
-https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/eclipse/handlers/HandleGetter.java
-https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java
-JavacAnnotationHandler
+참고로 Lombok에서도 같은 애노테이션을 처리하는 Javac 구현과  ECJ 구현을 따로 하고 있습니다. 
+예를 들어 @Getter를 처리하는 클래스도 같은 클래스이름으로 다른 패키지 아래에 따로 존재합니다.
 
-EclipseAnnotationHandler
+- Javac 구현:[core.lombok.javac.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java
+- ECJ 구현 : [core.lombok.eclipse.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/eclipse/handlers/HandleGetter.java))
 
+각각의 구현은 Lombok에서 제공하는 JavacAnnotationHandler, EclipseAnnotationHandler를 상속하고 있습니다. 
+2가지 컴파일러를 지워하는 자체 기반구조를 가지고 있는 것입니다.
 
+한가지 또 재미있는 점은, Lombok에서는 Eclipse에서 쓸 때 @Multiline이나 QueryDSL등과는 다르게 'Facotory path' 설정을 하지 않아도 됩니다.
+'java -jar lombok.jar'를 실행시키고 Eclipse가 설치된 위치를 지정하면, 
+eclipse.ini 파일등을 고쳐서 java-agent 옵션으로 lombok.jar를 추가해 줍니다.
+이는 런타임에 동적으로 바이트코드를 조작하는 Instrumentation을 활용한 기법입니다. 
+이 때문에 Lombok은 유사하게 instrumentation을 쓰는 AspectJ와 충돌이 일어나기도 합니다.
 
-
-<https://github.com/excilys/androidannotations/wiki/Building-Project-Maven-Eclipse>
+개발환경에서 굳이  약간 다른 방법은 쓴 이유는 그렇게 설정하는 Factory path를 설정하는 것보다 훨씬 간편하기 때문인것 같습니다.
+[Android annotations의 Maven+Eclipse 설정법](https://github.com/excilys/androidannotations/wiki/Building-Project-Maven-Eclipse) 문서나
+제가 만든 [@Multiline의 Maven + Eclipse설정법](https://github.com/benelog/multiline/wiki/Maven-project-with-Eclipse) 을 보면 상당히 여러 단계가 있습니다.
+앞에서 말씀드린 것처럼 Pluing의 버전등 신경쓸 부분도 있고, 선택할 수 있는 방법도 여러 가지 입니다. 
+Lombok에서는 'lombok.jar를 실행하고 지시에 따르라'로 단 한줄로 끝내고 있습니다. 
+문서를 정리한다고 한참 시간을 쓰고 나니, Lombok치 왜 그런 선택을 했는지 이해가 되었습니다.
 
 ### 앞으로 할만한 일
 자바 언어는 이미 성숙한 언어이고 한걸음 더 나아가는데에는 많은 짐들이 있습니다. 
@@ -351,7 +369,7 @@ javax.lang.model.* 등에서 표준화 되지 않는 기능에 대해서는 Java
 각 컴파일러마다 다른 구조로 제공하는 그런 기능들은 문서화가 잘 되어 있지 않다고 느껴집니다.  
 Maven과 같이 쓸때의 설정도 plugin의 버전과 조합을 잘 알고 설정해야 합니다.
 
-그런 단점을 보안할만한 방법은 이미 어느 정도 그런 문제를 보강한 Lombok의 기반구조를 활용하는 것입니다. 
+이미 어느 정도 그런 문제를 보강한 Lombok의 기반구조를 활용한다면 그런 단점이 그나마 적어질 것 같습니다. 
 이 multiline-string 프로젝트도 Lombok의 추가기능으로 다시 구현해볼만하다고 생각합니다.
 Lombok에는 아직 충분히 테스트되지 않은 [Lombok experimental features](http://projectlombok.org/features/experimental/index.html)들이 있는데, 
 커뮤니티로부터 긍정적인 프드백을 받으면 핵심 기능으로 채택될 수도 있다고 합니다. 
