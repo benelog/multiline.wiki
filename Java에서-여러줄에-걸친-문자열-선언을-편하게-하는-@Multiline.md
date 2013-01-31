@@ -178,6 +178,9 @@ Maven을 쓴다면 파일을 직접 다운로드할 필요없이 Dependency과 R
 
 - <https://github.com/benelog/multiline/wiki/Create-a-template-for-Multiline-string-in-Eclipse>
 
+물론 이런 방법을 써도 여전히 언어 자체에서 지원하는 문법보다는 깔끔하지 못한 면이 있습니다. 
+그래도 현재 Java문법의 안에서는 부작용이 없으면서도 빌드 구조에 변화가 적은, 가장 덜 불편한 방법정도로 생각이 됩니다.
+
 ## @Multiline의 기술 요소
 
 ### Annotationg Processing
