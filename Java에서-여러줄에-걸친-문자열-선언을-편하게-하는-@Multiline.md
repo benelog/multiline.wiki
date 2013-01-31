@@ -341,7 +341,7 @@ Annotation Processor에 관련된 [javax.annotation.processing.ProcessingEnviron
 참고로 Lombok에서도 같은 애노테이션을 처리하는 Javac 구현과  ECJ 구현을 따로 하고 있습니다. 
 예를 들어 @Getter를 처리하는 클래스도 같은 클래스이름으로 다른 패키지 아래에 따로 존재합니다.
 
-- Javac 구현: [core.lombok.javac.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java
+- Javac 구현: [core.lombok.javac.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java)
 - ECJ 구현 : [core.lombok.eclipse.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/eclipse/handlers/HandleGetter.java))
 
 각각의 구현은 Lombok에서 제공하는 JavacAnnotationHandler, EclipseAnnotationHandler를 상속하고 있습니다. 
