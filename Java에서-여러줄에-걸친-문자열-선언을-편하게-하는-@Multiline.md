@@ -358,7 +358,7 @@ eclipse.ini 파일등을 고쳐서 java-agent 옵션으로 lombok.jar를 추가�
 제가 만든 [@Multiline의 Maven + Eclipse설정법](https://github.com/benelog/multiline/wiki/Maven-project-with-Eclipse) 을 보면 Eclipse 설정을 위한 여러 단계가 있습니다.
 앞에서 말씀드린 것처럼 Pluing의 버전도 신경써야 하고, 선택할 수 있는 방법도 여러 가지 입니다. 
 Lombok에서는 'lombok.jar를 실행하고 지시에 따르라'로 단 한줄로 끝내고 있습니다. 
-문서를 정리한다고 한참 시간을 쓰고 나니, Lombok치 왜 그런 선택을 했는지 이해가 되었습니다.
+문서를 정리한다고 한참 시간을 쓰고 나니, Lombok이 왜 그런 선택을 했는지 이해가 되었습니다.
 
 ### 앞으로 할만한 일
 자바 언어는 이미 성숙한 언어이고 한걸음 더 나아가는데에는 많은 짐들이 있습니다. 
