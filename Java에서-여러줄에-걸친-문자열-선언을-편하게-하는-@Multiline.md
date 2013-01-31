@@ -1,10 +1,10 @@
 이 포스트의 핵심 내용은 아래와 같습니다.
 
 - Java에는 여러 줄에 걸친 문자열을 선언하는 문법이 없어서 긴 문자열을 편집하는 작업이 불편합니다. 
-- 이를 보완하는 방법을 찾던 중 Adrian Walker라는 개발자가 만든 Multiline-string 이라는 라이브러리를 발견했고, 제가 Eclipse 지원 기능 등을 추가해서 원저자의 허락을 받고 Github에 공개했습니다.
+- 이를 보완하는 방법을 찾던 중 Adrian Walker라는 개발자가 만든 Multiline-string 이라는 라이브러리를 발견했고, Eclipse에서도 쓸 수 있도록 코드를 수정해서 원저자의 허락을 받고 Github에 올렸습니다.
 (<https://github.com/benelog/multiline>)
 - 이 과정 중에 Annotation Processing과 ECJ(Eclipse compiler for Java)에 대해서 알게 된 것들을 정리했습니다.
-- 이 라이브러리와 비슷한 기능을 Lombok에 추가하거나, 
+- 이 라이브러리와 비슷한 기능을 Lombok에 추가하거나,
 안드로이드에서 annotation Processing을 활용할만한 방안을 더 연구해볼만 합니다.
  
 ## Java에는 언제 따옴표 3개 문법이 들어갈까?
@@ -52,9 +52,8 @@
 		          "FROM user ";
 
 상수끼리의 스트링 더하기는 컴파일을 하면서 최적화 되기 때문에 성능에 손해는 없습니다. 
-Eclipse에서 'Windows-Preference > Java-Editor > Typing' 메뉴에서  "Escape text When pasting into a string literal"선택하거나 
-SQL이라면 이를 변환해주는 도구를 쓰면 중간에 들어가는 '+'나 따옴표를 자동으로 넣어주기도 합니다.  
-그렇게 해도 중간에 편집을 할 때는 늘 신경이 쓰이고 불편합니다.
+Eclipse에서 'Windows-Preference > Java-Editor > Typing' 메뉴에서  "Escape text When pasting into a string literal"를 선택하거나 
+SQL문을 Java 문자열 선언으로 변환해주는 도구를 쓰면 중간에 들어가는 '+'나 따옴표를 자동으로 넣을 수도 있습니다. 그렇게 해도 중간에 편집을 할 때는 늘 신경이 쓰이고 불편합니다.
 
 그래서 긴 문자열인 SQL이나 HTML, XML, JSON등을 '.java' 파일 안에 선언해야 할때는 굉장히 번거롭습니다. 
 자바에서 iBatis, MyBatis 같은 프레임워크들이 많이 쓰이는 이유는 한편으로는 JDBC API의 불편함도 있지만, XML파일에서 SQL을 편집하는 작업이 훨씬 편하기 때문이기도 하다고 생각합니다.   
@@ -66,25 +65,25 @@ SQL이라면 이를 변환해주는 도구를 쓰면 중간에 들어가는 '+'�
 
 자바에서 곧 비슷한 문법이 추가된다면 그렇게 둘러서 갈 필요가 없을테니 조금만 더 기다릴까 하는 생각도 듭니다. 그러나 현재의 상황을 보니 금방 기능 추가가 된다는 확신이 들지 않습니다.
 
-- JDK에 포함될 실험적인 내용을 구현해보는 [kijaro](http://java.net/projects/kijaro)에 제안된 
+- JDK에 포함될 실험적인 내용을 미리 구현해보는 [kijaro](http://java.net/projects/kijaro)프로젝트에 제안된 
 [Enhanced String handling 명세](https://docs.google.com/document/pub?id=1811zt25jE_akUeYJPrpgSxPuxvABX8Na2ITGQvfsWtw)에 multi-line string 지원이 포함되어 있습니다. 
 IDE에서 문법 강조를 하기 쉽도록  @SQL, @JSON, @XML, @HTML 같은 애노테이션을 추가하자는 주장이 인상적입니다.
-- [JDK7에 제안](http://mail.openjdk.java.net/pipermail/coin-dev/2009-March/000087.html) 되었으나, 거절되었고
-- [JDK8에 제안](http://mail.openjdk.java.net/pipermail/coin-dev/2011-August/003306.html) 되었으나 현재까지는 채택 여부를 확인하기가 어려웠습니다. (참고 [(JDK8에 제안된 Enhanced String handling 명세)](https://docs.google.com/document/pub?id=1TBVweU_9nz9ESLV3N5FniBOfpaBKwIXkUVYNmyGrQ94)
+- [JDK 7에 제안](http://mail.openjdk.java.net/pipermail/coin-dev/2009-March/000087.html) 되었으나, 거절되었고
+- [JDK 8에 제안](http://mail.openjdk.java.net/pipermail/coin-dev/2011-August/003306.html) 되었으나 현재까지는 채택 여부를 확인하기가 어려웠습니다. (참고 : [JDK8에 제안된 Enhanced String handling 명세)](https://docs.google.com/document/pub?id=1TBVweU_9nz9ESLV3N5FniBOfpaBKwIXkUVYNmyGrQ94)
 
-이렇게 진행이 미지근하다보니 Multi-line String의 지원에 대한 Java 프로그래머들의 불만도 더 커져갑니다. 컨퍼런스에서 이를 논의하다가 사람들이 분노해서 거리로 뛰쳐나가 시위를 했다는 아래에 있는 우스개글까지 나왔습니다. 
+이렇게 진행이 미지근하다보니 Java 프로그래머들의 불만도 커져갑니다. 컨퍼런스에서 이를 논의하다가 사람들이 분노해서 거리로 뛰쳐나가 시위를 했다는 우스개글까지 나왔습니다. 
 
 - [Tempers Erupt at Conference: Multi-Line Strings in Java](http://codetojoy.blogspot.kr/2008/01/tempers-erupt-at-conference-multi-line.html)
 
 위의 글에서 재밌는 부분을 하나 인용을 하면, 다음 문장이 있습니다.
 
-> 앞으로 30년 내에 multiline-string을 지원하지 않는 언어를 발명하는 사람을 비웃음을 사게 될 것이다.
+> 앞으로 30년 내에 multiline-string을 지원하지 않는 언어를 발명하는 사람은 비웃음을 사게 될 것이다.
 >
 >(In another thirty years people will laugh at anyone who tries to invent a language without multi-line strings.)
 
 이 말은 [Higher-Order Perl](http://www.amazon.com/Higher-Order-Perl-Transforming-Programs/dp/1558607013)의 저자인 Mark Jason Dominus가 했던 아래 이야기를 패러디한 것입니다.
 
-> 지금 '회귀호출'이 없는 언어를 발명하려는 사람을 비웃듯이, 앞으로 30년 안에는 'clojure'가 없는 언어를 발명하려는 사람은 비웃음을 사게 될 것이다. 
+> 지금 '회귀호출'이 없는 언어를 발명하려는 사람을 비웃듯이, 앞으로 30년 안에는 'closure'가 없는 언어를 발명하려는 사람은 비웃음을 사게 될 것이다. 
 >
 > (In another thirty years people will laugh at anyone who tries to invent a language without closures, 
 > just as they'll laugh now at anyone who tries to invent a language without recursion. )
@@ -144,13 +143,13 @@ Groovy에서 아래코드와 같습니다.
 
 
 ### @Multiline 개선 작업
-Adrian Walker의 블로그 포스트에 있었던 원래의 코드를 그대로 사용해 보니 Javac나 Maven에서는 잘 실행되지만 Eclipse 안에서는 의도한 결과가 나오지 않았습니다. 그리고 Maven repository에 올라가 있지 않아서 소스를 받아서 'mvn install'으로 Local repository에 설치를 한 후에만 쓸  수 있다는 점도 불편했습니다.
+Adrian Walker의 블로그 포스트에 있었던 원래의 코드를 그대로 사용해 보니 Javac나 Maven에서는 잘 실행되지만 Eclipse 안에서는 의도한 결과가 나오지 않았습니다. 그리고 Maven repository에 올라가 있지 않아서 직접 소스를 받아서 'mvn install'으로 Local repository에 설치를 한 후에만 쓸  수 있다는 점도 불편했습니다.
 
-몇가지 불편한 점을 해결하기 위해서 몇가지 작업을 했습니다.
+불편한 점을 해결하기 위해서 몇가지 작업을 했습니다.
 
 - Eclipse compiler(ECJ) 지원 기능 추가. Eclipse에서 Ctrl+S로 저장을 해도 Javac의 결과와 동일하게 컴파일됩니다.
 - Github을 Maven repository로 활용. 이 라이브러리를 Maven에서 dependency 추가로 바로 사용할 수 있습니다.
-- Annotation Processor 클래스를 컴파일러에서 자동으로 인식하도록 정보 파일 추가. '/META-INF/service'폴더에 'javax.annotation.processing.Processor' 라는 파일을 추가해서 Maven compiler pluing 등에서 Processor 역할을 하는 클래스를 직접 지정하지 않아도 되게 했습니다.
+- Annotation Processor 클래스를 컴파일러에서 자동으로 인식하도록 메타 정보 파일 추가. 'Maven compiler pluing 등에서 Processor 역할을 하는 클래스를 직접 지정하지 않아도 되게 했습니다.
 - Eclipse와 Maven 설정, Eclipse template 추가 등에 대한 문서 정리
 
 프로젝트는 <https://github.com/benelog/multiline>에 공개되어 있습니다. 이 라이브러리를  처음 만들었던 Adrian Walker에게 Github의 주소와 제가 수정한 부분을 알리고, 
@@ -278,7 +277,7 @@ Genercis선언을 한 메소드에 null이 넘어갈때 Eclipse에서는 컴파�
 이런 부분적인 compile을 허용하지 않는 'batch mode'로 ECJ를 사용할 수도 있습니다.
 
 
-### ECJ를 위한 Annotatino Processor 구현 
+### ECJ를 위한 Annotation Processor 구현 
 최초 버전의 @Multiline은 Eclipse 안에서는 사용할 수 없었습니다. Eclipse에서 Build path만 추가해서는  
 @Multiline으로 문자열을 선언해도 javadoc 주석의 값이 치환되지 않고, null값이 나옵니다.
 
@@ -353,14 +352,14 @@ eclipse.ini 파일등을 고쳐서 java-agent 옵션으로 lombok.jar를 추가�
 
 개발환경에서 굳이  약간 다른 방법은 쓴 이유는 그렇게 설정하는 Factory path를 설정하는 것보다 훨씬 간편하기 때문인것 같습니다.
 [Android annotations의 Maven+Eclipse 설정법](https://github.com/excilys/androidannotations/wiki/Building-Project-Maven-Eclipse) 문서나
-제가 만든 [@Multiline의 Maven + Eclipse설정법](https://github.com/benelog/multiline/wiki/Maven-project-with-Eclipse) 을 보면 상당히 여러 단계가 있습니다.
-앞에서 말씀드린 것처럼 Pluing의 버전등 신경쓸 부분도 있고, 선택할 수 있는 방법도 여러 가지 입니다. 
+제가 만든 [@Multiline의 Maven + Eclipse설정법](https://github.com/benelog/multiline/wiki/Maven-project-with-Eclipse) 을 보면 Eclipse 설정을 위한 여러 단계가 있습니다.
+앞에서 말씀드린 것처럼 Pluing의 버전도 신경써야 하고, 선택할 수 있는 방법도 여러 가지 입니다. 
 Lombok에서는 'lombok.jar를 실행하고 지시에 따르라'로 단 한줄로 끝내고 있습니다. 
 문서를 정리한다고 한참 시간을 쓰고 나니, Lombok치 왜 그런 선택을 했는지 이해가 되었습니다.
 
 ### 앞으로 할만한 일
 자바 언어는 이미 성숙한 언어이고 한걸음 더 나아가는데에는 많은 짐들이 있습니다. 
-하위 호환성과 많은 이해관계자들을 고려하다보면 스펙 하나하나 신중하고 확정과 구현에 많은 시간이 걸립니다. 
+하위 호환성과 많은 이해관계자들을 고려하다보면 스펙 하나하나가 결정이 신중해지고, 확정과 구현에 많은 시간이 걸립니다. 
 이런 상황에서 Annotation processing은 Java 언어 자체를 바꾸지 않으면서 
 기본 언어 문법에서 아쉬운 점들을 많이 보강할 수 있는 소중한 경로입니다. 
 
