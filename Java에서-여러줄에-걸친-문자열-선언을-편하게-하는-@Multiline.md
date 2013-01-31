@@ -1,6 +1,6 @@
 이 포스트의 핵심 내용은 아래와 같습니다.
 
-- Java에는 Scala, Groovy, Python 등에 있는 여러 줄에 건친 문자열 문법이 없어서 긴 문자열을 선언하고 편집하는 작업이 불편합니다. 
+- Java에는 여러 줄에 걸친 문자열을 선언하는 문법이 없어서 긴 문자열을 편집하는 작업이 불편합니다. 
 - 이를 보완하는 방법을 찾던 중 Adrian Walker라는 개발자가 만든 Multiline-string 이라는 라이브러리를 발견했고, 제가 Eclipse 지원 기능 등을 추가해서 원저자의 허락을 받고 Github에 공개했습니다.
 (<https://github.com/benelog/multiline>)
 - 이 과정 중에 Annotation Processing과 ECJ(Eclipse compiler for Java)에 대해서 알게 된 것들을 정리했습니다.
@@ -8,7 +8,7 @@
 안드로이드에서 annotation Processing을 활용할만한 방안을 더 연구해볼만 합니다.
  
 ## Java에는 언제 따옴표 3개 문법이 들어갈까?
-몇 가지 언어에서 여러줄에 걸친 문자열을 선언해보면 아래와 같습니다.
+몇 가지 언어에서 여러 줄에 걸친 문자열을 선언해보면 아래와 같습니다.
 
 - Python
 
@@ -29,7 +29,7 @@
 		   FROM user
 		 '''
 
-	[Xtend](http://www.eclipse.org/xtend/)는 세련된 문법을 지원하면서 자바 소스코드를 생성해주는 방식으로 동작해서 Java와 상호운영성이 높은 언어입니다.
+	[Xtend](http://www.eclipse.org/xtend/)는 세련된 문법을 지원하면서 자바 소스코드를 생성해주는 방식으로 동작합니다.
 	스칼라와 유사한 문법이 많이 들어가 있습니다.
 
 - Ruby
@@ -93,7 +93,7 @@ IDE에서 문법 강조를 하기 쉽도록  @SQL, @JSON, @XML, @HTML 같은 애
 Multi-line String이 Java 자체 문법으로 언제 추가될지 모르니, 당장이라도 쓸 수 있는 대체 수단을 찾아보았습니다. 
 
 
-## [Brod cox의 Java+](http://virtualschool.edu/java+/syntax.html)
+### [Brod cox의 Java+](http://virtualschool.edu/java+/syntax.html)
 Xtend와 유사하게 'Java+'는 결과물로 Java소스코드를 만들어주는 전처리기입니다. 
 Java를 확장한 문법을 제공하는데, Multi-line String을 중괄호 2개 {{ }} 사이에 선언하는 문법을 가지고 있습니다.
 이 문법을 도입한 배경은 Brad Cox가 쓴 
@@ -339,7 +339,7 @@ Annotation Processor에 관련된 [javax.annotation.processing.ProcessingEnviron
 참고로 Lombok에서도 같은 애노테이션을 처리하는 Javac 구현과  ECJ 구현을 따로 하고 있습니다. 
 예를 들어 @Getter를 처리하는 클래스도 같은 클래스이름으로 다른 패키지 아래에 따로 존재합니다.
 
-- Javac 구현:[core.lombok.javac.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java
+- Javac 구현: [core.lombok.javac.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java
 - ECJ 구현 : [core.lombok.eclipse.handlers.HandleGetter](https://github.com/rzwitserloot/lombok/blob/master/src/core/lombok/eclipse/handlers/HandleGetter.java))
 
 각각의 구현은 Lombok에서 제공하는 JavacAnnotationHandler, EclipseAnnotationHandler를 상속하고 있습니다. 
