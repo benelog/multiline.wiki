@@ -54,3 +54,7 @@ It will write the following message to the console.
     Multiline-string!!
 
 
+## Compile on the command line
+Include 'multiline-string-0.1.1.jar' in the '-classpath' option.
+
+    javac -classpath multiline-string-0.1.1.jar Hello.java 
