@@ -169,11 +169,14 @@ Maven을 쓰지 않는다면 jar파일을 다운로드하고 Eclipse Buidpath와
 
 - <https://github.com/benelog/multiline/wiki/Non-Maven-Java-project-with-Eclipse>
 
-Maven을 쓴다면 파일을 직접 다운로드할 필요없이 Dependency과 Repository추가합니다. 대신 Eclipse에서 Plugin 설정을 신경써야 하는데, m2eclipse가 설치되어 있어야하고, m2eclipse 버전이 0.13이상이라면 apt-me2 plugin도 추가로 설치해야 합니다. 자세한 내용은 아래 문서를 참고하시기 바랍니다.
+Maven을 쓴다면 파일을 직접 다운로드할 필요없이 Dependency과 Repository추가합니다. 
+대신 Eclipse에서 Plugin 설정을 신경써야 하는데, [m2eclipse](http://eclipse.org/m2e/download/)가 설치되어 있어야하고 
+m2eclipse 버전이 0.13이상이라면 [m2e-apt](https://github.com/jbosstools/m2e-apt)도 추가로 설치해야 합니다. 
+자세한 내용은 아래 문서를 참고하시기 바랍니다.
 
 - <https://github.com/benelog/multiline/wiki/Maven-project-with-Eclipse>
 
-그리고 이 라이브러리를 쓴다고 해도 여전히 언어 차원에서 따옴표 3개 문법이 있는 것보다는 많은 키 입력을 해야해서 불편합니다. 
+그리고 이 라이브러리를 쓴다고 해도 여전히 언어 차원에서 따옴표 3개 문법이 있는 것보다는 많은 키 입력을 해야 해서 불편합니다. 
 아래와 같이 Eclipse에서 Template 설정을 하면 약간은 더 편하게 @Multiline을 사용하실 수 있습니다.
 
 - <https://github.com/benelog/multiline/wiki/Create-a-template-for-Multiline-string-in-Eclipse>
