@@ -21,18 +21,18 @@
 
 
 ## Step 2 : Add the dependency in Maven
-1. Add the repository of multiline-string in 'pom.xml'.
+1. Add the repository of 'http://jcenter.bintray.com' in 'pom.xml'.
 
         <repositories>
         ....
-            <repository>
-                <id>multiline-release-repo</id>
-                <url>https://raw.github.com/benelog/multiline/master/maven-repository</url>
-                <snapshots>
-                    <enabled>false</enabled>
-                </snapshots>
-            </repository>
-        </repositories>	
+		<repository>
+			<id>bintray</id>
+			<url>http://jcenter.bintray.com</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+        </repositories>
 2. Add the dependency in 'pom.xml'.
 
 		<dependency>
