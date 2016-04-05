@@ -9,7 +9,7 @@
 [[images/eclipse_java_compiler_tab.png]]
 
 ## Step 2 : Download
-Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/master/maven-repository/org/adrianwalker/multiline-string/0.1.1/multiline-string-0.1.1.jar) and save it on your local machine.
+Download [multiline-string-0.1.2.jar](https://github.com/benelog/multiline/raw/master/maven-repository/org/adrianwalker/multiline-string/0.1.2/multiline-string-0.1.2.jar) and save it on your local machine.
 
 ## Step 3 : Add the jar file to Classpath
 1. Go to **'Project > Properties > Java Build path > Libraries'** 
@@ -25,13 +25,13 @@ Download [multiline-string-0.1.1.jar](https://github.com/benelog/multiline/raw/m
 
 ## Step 5 : Add the jar file to 'Factory Path'
 1. Go to **'Project > Properties > Java compiler > Annotation Processing > Factroy Path'** 
-2. add 'multiline-string-0.1.1.jar' file by **'add JARS..'** or **'add External JARs..'** button. It will create '.factorypath' file on your project folder.
+2. add 'multiline-string-0.1.2.jar' file by **'add JARS..'** or **'add External JARs..'** button. It will create '.factorypath' file on your project folder.
 
 [[images/eclipse_factorypath.png]]
 
 
 ## Step 6 : Test
-Create a class for test and run it. The following example shows how to use the @Multiline annotation.
+Create a class for test and run it. The following example shows how to use the `@Multiline` annotation.
 
     import org.adrianwalker.multilinestring.Multiline;
     
@@ -55,7 +55,7 @@ It will write the following message to the console.
 
 
 ## Compile on the command line
-Include 'multiline-string-0.1.1.jar' in the '-classpath' option.
+Include 'multiline-string-0.1.2.jar' in the '-classpath' option.
 
-    javac -classpath multiline-string-0.1.1.jar Hello.java 
+    javac -classpath multiline-string-0.1.2.jar Hello.java 
 
